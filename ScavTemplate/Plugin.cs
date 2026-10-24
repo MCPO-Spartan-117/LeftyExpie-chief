@@ -25,7 +25,7 @@ namespace ModNamespace
     public class Plugin : BaseUnityPlugin
     {
         public const string ModGUID = "com.yourName.modName";
-        public const string ModName = "My First Casualties: Unknown Mod"; // To change .dll name, change the name in vars.targets
+        public const string ModName = "My First Casualties: Unknown Mod"; // To change .dll name, change the name in Directory.Build.props
         public const string ModVersion = "1.0.0";
 
         internal static new ManualLogSource Logger;
