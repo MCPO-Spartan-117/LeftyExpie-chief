@@ -13,6 +13,7 @@
     </RestoreAdditionalProjectSources>
     <Platforms>AnyCPU;x64;x86</Platforms>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Configuration>Release</Configuration>
   </PropertyGroup>
 
   <ItemGroup>
