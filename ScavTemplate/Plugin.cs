@@ -43,6 +43,12 @@ namespace ModNamespace
             DoStuff();
         }
 
+        // ScriptEngine hotreloading support
+        private void OnDestroy()
+        {
+            _harmony?.UnpatchSelf();
+        }
+
         private void DoStuff()
         {
             // Put anything you want to do on plugin load here. For example, you can register new content, add new data, or modify existing game behavior!
