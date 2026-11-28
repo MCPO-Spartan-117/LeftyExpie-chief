@@ -14,6 +14,7 @@
     <Platforms>AnyCPU;x64;x86</Platforms>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <Configuration>Release</Configuration>
+    <ENGINE Condition="'$(ENGINE)' == ''">false</ENGINE>
   </PropertyGroup>
 
   <ItemGroup>
@@ -78,16 +79,22 @@
 
     <RequiredFoldersToCopy>
     </RequiredFoldersToCopy>
+    <PluginsDir>plugins</PluginsDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="$(ENGINE)">
+    <PluginsDir>scripts</PluginsDir>
+    <DefineConstants>ENGINE</DefineConstants>
   </PropertyGroup>
 
   <Target Name="CopyOutputDllsToPluginsFolder" AfterTargets="AfterBuild" Condition="'$(RequiredFilesToCopy)'!=''">
-    <MakeDir Directories="$(BepInExDir)/plugins/$(ProjectName)" />
+    <MakeDir Directories="$(BepInExDir)/$(PluginsDir)/$(ProjectName)" />
     <CombinePath BasePath="$(OutDir)" Paths="$(RequiredFilesToCopy)">
       <Output TaskParameter="CombinedPaths" ItemName="RequiredFilesToCopy_Combined" />
     </CombinePath>
     <Copy
       SourceFiles="@(RequiredFilesToCopy_Combined)"
-      DestinationFolder="$(BepInExDir)/plugins/$(ProjectName)"
+      DestinationFolder="$(BepInExDir)/$(PluginsDir)/$(ProjectName)"
     />
   </Target>
 
@@ -98,7 +105,7 @@
     </ItemGroup>
     <Copy
       SourceFiles="@(FilesToCopy)"
-      DestinationFiles="@(FilesToCopy->'$(BepInExDir)/plugins/$(ProjectName)/%(Identity)')"
+      DestinationFiles="@(FilesToCopy->'$(BepInExDir)/$(PluginsDir)/$(ProjectName)/%(Identity)')"
     />
   </Target>
 
