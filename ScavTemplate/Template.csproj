@@ -50,6 +50,12 @@
       <HintPath>$(GameAssembliesDir)/Unity.TextMeshPro.dll</HintPath>
       <Private>false</Private>
     </Reference>
+
+    <!-- UnityEngine.Rendering.Universal::Light2D -->
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime">
+      <HintPath>$(GameAssembliesDir)/Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
